@@ -1,0 +1,20 @@
+<div class="task-list">
+  <h2>Task List</h2>
+  <a routerLink="/add" class="add-button">Add New Task</a>
+  
+  <div class="task-item" *ngFor="let task of tasks" [class.completed]="task.completed">
+    <div>
+      <input type="checkbox" [checked]="task.completed" (change)="toggleComplete(task)">
+      <span class="title">{{ task.title }}</span>
+      <p class="desc">{{ task.description }}</p>
+    </div>
+    <div class="actions">
+      <a [routerLink]="['/edit', task._id]" class="edit-btn">Edit</a>
+      <button (click)="deleteTask(task._id)" class="delete-btn">Delete</button>
+    </div>
+  </div>
+  
+  <div *ngIf="tasks.length === 0" class="empty">
+    <p>No tasks available. Create one to get started!</p>
+  </div>
+</div>
